@@ -4,7 +4,7 @@ export function Footer() {
     return (
         <footer className="Footer">
             <div className="footer-content">
-                <p>&copy; {new Date().getFullYear()} Amit Chupak. All rights reserved.</p>
+                <p>All rights reserved &copy; {new Date().getFullYear()} Amit Chupak </p>
             </div>
         </footer>
     );

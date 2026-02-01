@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { useAppDispatch, useAppSelector } from "../../../Redux/hooks";
 import { toggleCoin } from "../../../Redux/slices/selectedCoinsSlice";
 import { coinService } from "../../../Services/CoinService";
+import { MaximumCoinsModal } from "./MaximumCoinsModal";
 import "./Home.css";
 
 interface CoinPrices {
@@ -17,10 +18,54 @@ export function Home() {
     const [flippedCards, setFlippedCards] = useState<Set<string>>(new Set());
     const [coinPrices, setCoinPrices] = useState<Record<string, CoinPrices>>({});
     const [loadingPrices, setLoadingPrices] = useState<Set<string>>(new Set());
+    const [modalState, setModalState] = useState<{
+        isOpen: boolean;
+        newCoinId: string;
+        newCoinSymbol: string;
+    }>({
+        isOpen: false,
+        newCoinId: "",
+        newCoinSymbol: "",
+    });
 
     const handleToggleCoin = useCallback((coinId: string) => {
+        const isCurrentlySelected = selectedCoinIds.includes(coinId);
+        
+        // If deselecting, just toggle normally
+        if (isCurrentlySelected) {
+            dispatch(toggleCoin(coinId));
+            return;
+        }
+
+        // If trying to select a new coin and already have 5 selected, show modal
+        if (selectedCoinIds.length >= 5) {
+            const coin = filteredCoins.find((c) => c.id === coinId);
+            if (coin) {
+                setModalState({
+                    isOpen: true,
+                    newCoinId: coinId,
+                    newCoinSymbol: coin.symbol,
+                });
+            }
+            return;
+        }
+
+        // Otherwise, toggle normally
         dispatch(toggleCoin(coinId));
-    }, [dispatch]);
+    }, [dispatch, selectedCoinIds, filteredCoins]);
+
+    const handleModalConfirm = useCallback((coinIdToRemove: string) => {
+        // Remove the selected coin
+        dispatch(toggleCoin(coinIdToRemove));
+        // Add the new coin
+        dispatch(toggleCoin(modalState.newCoinId));
+        // Close the modal
+        setModalState({ isOpen: false, newCoinId: "", newCoinSymbol: "" });
+    }, [dispatch, modalState.newCoinId]);
+
+    const handleModalClose = useCallback(() => {
+        setModalState({ isOpen: false, newCoinId: "", newCoinSymbol: "" });
+    }, []);
 
     const handleMoreInfo = useCallback(async (coinId: string, e: React.MouseEvent) => {
         e.stopPropagation();
@@ -177,6 +222,13 @@ export function Home() {
             {filteredCoins.length === 0 && (
                 <div className="no-results">No coins found matching your search.</div>
             )}
+            <MaximumCoinsModal
+                isOpen={modalState.isOpen}
+                newCoinId={modalState.newCoinId}
+                newCoinSymbol={modalState.newCoinSymbol}
+                onConfirm={handleModalConfirm}
+                onClose={handleModalClose}
+            />
         </div>
     );
 }
