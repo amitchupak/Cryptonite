@@ -1,0 +1,262 @@
+.Header {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* Main background - cryptocurrency/tech themed */
+.parallax-background {
+    position: absolute;
+    top: -30%;
+    left: 0;
+    width: 100%;
+    height: 160%;
+    background-image: 
+        linear-gradient(135deg, rgba(37, 99, 235, 0.3) 0%, rgba(30, 64, 175, 0.2) 100%),
+        url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: overlay;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    filter: brightness(0.7) contrast(1.2);
+    contain: layout style paint;
+    backface-visibility: hidden;
+}
+
+/* Parallax layers container */
+.parallax-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    pointer-events: none;
+    contain: layout style paint;
+    backface-visibility: hidden;
+}
+
+/* Floating geometric shapes */
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.4), rgba(59, 130, 246, 0.3));
+    animation: float 20s ease-in-out infinite;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+    contain: layout style paint;
+    backface-visibility: hidden;
+}
+
+.shape-1 {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+    box-shadow: 0 0 60px rgba(37, 99, 235, 0.5);
+}
+
+.shape-2 {
+    width: 150px;
+    height: 150px;
+    top: 60%;
+    right: 15%;
+    animation-delay: -5s;
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.4);
+}
+
+.shape-3 {
+    width: 120px;
+    height: 120px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: -10s;
+    box-shadow: 0 0 30px rgba(30, 64, 175, 0.4);
+}
+
+.shape-4 {
+    width: 180px;
+    height: 180px;
+    top: 30%;
+    right: 25%;
+    animation-delay: -7s;
+    box-shadow: 0 0 50px rgba(37, 99, 235, 0.4);
+}
+
+.shape-5 {
+    width: 100px;
+    height: 100px;
+    bottom: 30%;
+    right: 10%;
+    animation-delay: -12s;
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.3);
+}
+
+/* Floating particles */
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    animation: particleFloat 15s ease-in-out infinite;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+    contain: layout style paint;
+    backface-visibility: hidden;
+}
+
+.particle-1 {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.particle-2 {
+    top: 40%;
+    left: 60%;
+    animation-delay: -3s;
+}
+
+.particle-3 {
+    top: 70%;
+    left: 30%;
+    animation-delay: -6s;
+}
+
+.particle-4 {
+    top: 50%;
+    left: 80%;
+    animation-delay: -9s;
+}
+
+.particle-5 {
+    top: 80%;
+    left: 70%;
+    animation-delay: -12s;
+}
+
+/* Gradient overlay */
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.75) 0%,
+        rgba(30, 64, 175, 0.6) 30%,
+        rgba(15, 23, 42, 0.7) 60%,
+        rgba(30, 64, 175, 0.65) 100%
+    );
+    z-index: 1;
+    will-change: opacity;
+    contain: layout style paint;
+}
+
+/* Title with parallax */
+.header-title {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 700;
+    text-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.3),
+        0 4px 30px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(37, 99, 235, 0.4);
+    margin: 0;
+    letter-spacing: -0.02em;
+    font-family: var(--font-family-heading);
+    animation: titleFadeIn 1s ease-out;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    contain: layout style paint;
+    backface-visibility: hidden;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0.6;
+    }
+    25% {
+        transform: translate3d(30px, -30px, 0) rotate(90deg);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate3d(-20px, 20px, 0) rotate(180deg);
+        opacity: 0.7;
+    }
+    75% {
+        transform: translate3d(20px, 30px, 0) rotate(270deg);
+        opacity: 0.9;
+    }
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.8;
+    }
+    25% {
+        transform: translate3d(40px, -40px, 0) scale(1.2);
+        opacity: 1;
+    }
+    50% {
+        transform: translate3d(-30px, 30px, 0) scale(0.8);
+        opacity: 0.6;
+    }
+    75% {
+        transform: translate3d(30px, 40px, 0) scale(1.1);
+        opacity: 0.9;
+    }
+}
+
+@keyframes titleFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-title {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+    
+    .Header {
+        height: 450px;
+    }
+
+    .shape {
+        opacity: 0.5;
+    }
+
+    .shape-1,
+    .shape-2,
+    .shape-3,
+    .shape-4,
+    .shape-5 {
+        width: 100px;
+        height: 100px;
+    }
+}
